@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   // "admin" | "verificator"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Inspection {
+  id                  Int      @id @default(autoincrement())
+  shipperName         String
+  commodityType       String
+  containerNumber     String?
+  notes               String?
+  stackingDescription String?
+  moistureDescription String?
+  
+  // JSON fields for structured data
+  location            Json?    // { latitude, longitude, timestamp, mapsLink }
+  photos              Json?    // { shipper, containerNumber, commodity, ispm, stacking, moisture }
+  
+  status              String   @default("pending") // "pending" | "approved" | "needs_correction"
+  adminNotes          String?
+  
+  createdBy           String
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}

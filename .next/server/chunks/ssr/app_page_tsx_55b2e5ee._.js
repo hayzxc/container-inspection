@@ -1,0 +1,3 @@
+module.exports=[60350,a=>{"use strict";var b=a.i(86334),c=a.i(72449),d=a.i(67572),e=a.i(21937);function f(){let{user:a,isLoading:f}=(0,e.useAuth)(),g=(0,d.useRouter)();return(0,c.useEffect)(()=>{f||(a?g.push("/dashboard"):g.push("/login"))},[a,f,g]),(0,b.jsx)("div",{className:"min-h-screen bg-background flex items-center justify-center",children:(0,b.jsxs)("div",{className:"text-center",children:[(0,b.jsx)("h1",{className:"text-2xl font-bold mb-2",children:"PRANA VERIFIKASI"}),(0,b.jsx)("p",{className:"text-muted-foreground",children:"Loading..."})]})})}a.s(["default",()=>f])}];
+
+//# sourceMappingURL=app_page_tsx_55b2e5ee._.js.map
